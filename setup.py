@@ -33,6 +33,7 @@ minimal_requires = [
     "python-socketio",
     "shortuuid",
     "tiktoken",
+    "zai-sdk",
 ]
 
 extra_requires = [
