@@ -22,7 +22,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     def test_init_default_params(self) -> None:
         """Test initialization with default parameters."""
-        with patch("zai.ZhipuAiClient") as mock_client:
+        with patch("agentscope.model._zhipu_model.ZhipuAiClient") as mock_client:
             model = ZhipuChatModel(model_name="glm-4", api_key="test_key")
             self.assertEqual(model.model_name, "glm-4")
             self.assertTrue(model.stream)
@@ -35,7 +35,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
     def test_init_with_custom_params(self) -> None:
         """Test initialization with custom parameters."""
         generate_kwargs = {"temperature": 0.7, "max_tokens": 1000}
-        with patch("zai.ZhipuAiClient") as mock_client:
+        with patch("agentscope.model._zhipu_model.ZhipuAiClient") as mock_client:
             model = ZhipuChatModel(
                 model_name="glm-4-plus",
                 api_key="test_key",
@@ -55,7 +55,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_call_with_regular_model(self) -> None:
         """Test calling a regular model."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("agentscope.model._zhipu_model.ZhipuAiClient") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
