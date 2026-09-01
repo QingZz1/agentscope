@@ -74,7 +74,10 @@ class MilvusLiteStore(VDBStoreBase):
         if token:
             init_params["token"] = token
 
-        self._client = MilvusClient(**init_params)
+        # Use the legacy Milvus API for collection operations
+        from pymilvus import Milvus
+
+        self._client = Milvus(**init_params)
 
         self.collection_name = collection_name
         self.dimensions = dimensions
