@@ -14,7 +14,7 @@ from agentscope.rag import MilvusLiteStore, Document, DocMetadata
 from agentscope.message import TextBlock
 
 
-async def example_basic_operations():
+async def example_basic_operations() -> None:
     """The example of basic CRUD operations with MilvusLiteStore."""
     print("\n" + "=" * 60)
     print("Test 1: Basic CRUD Operations")
@@ -103,7 +103,7 @@ async def example_basic_operations():
     print(f"\n✓ Got MilvusClient: {type(client).__name__}")
 
 
-async def example_filter_search():
+async def example_filter_search() -> None:
     """The example of search with metadata filtering."""
     print("\n" + "=" * 60)
     print("Test 2: Search with Metadata Filtering")
