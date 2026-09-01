@@ -12,6 +12,11 @@ from typing import (
 
 from pydantic import BaseModel
 
+try:
+    from zai import ChatClient
+except ImportError:
+    ChatClient = None
+
 from . import ChatResponse
 from ._model_base import ChatModelBase
 from ._model_usage import ChatUsage
