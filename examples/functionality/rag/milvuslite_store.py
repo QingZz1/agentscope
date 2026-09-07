@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Example of using MilvusLiteStore in AgentScope RAG system."""
+
 import asyncio
 import sys
 from pathlib import Path
@@ -259,7 +260,7 @@ async def example_distance_metrics():
 
     # Test with different metrics
     metrics = ["COSINE", "L2", "IP"]
-    
+
     for metric in metrics:
         print(f"\n--- Testing {metric} metric ---")
         store = MilvusLiteStore(
@@ -286,7 +287,7 @@ async def example_distance_metrics():
             query_embedding=[0.1, 0.2, 0.3, 0.4],
             limit=1,
         )
-        
+
         print(f"✓ {metric} metric: Score = {results[0].score:.4f}")
 
 
@@ -309,6 +310,7 @@ async def main():
     except Exception as e:
         print(f"\n✗ Test failed with error: {e}")
         import traceback
+
         traceback.print_exc()
 
 
